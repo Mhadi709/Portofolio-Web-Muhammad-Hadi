@@ -1731,6 +1731,7 @@
                 <button class="filter-btn" data-filter="backend">Backend & Web API</button>
                 <button class="filter-btn" data-filter="gis">Geographic Information System</button>
                 <button class="filter-btn" data-filter="data">Data Visualization</button>
+                <button class="filter-btn" data-filter="web">Business Applications</button>
                 <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
             </div>
             <div class="projects-grid">
@@ -1794,6 +1795,20 @@
                         <a href="https://github.com/Mhadi709/MusicPlayerMod.git" target="_blank" title="Source Code" aria-label="View source code"><i class="fas fa-code"></i></a>
                     </div>
                 </div>
+                <!-- Project 5 -->
+                <div class="project-card animate-on-scroll" data-category="web">
+                    <div class="project-category">WEB APPLICATION / BUSINESS INTELLIGENCE</div>
+                    <h3>Seat Booking &amp; Power BI Dashboard</h3>
+                    <p class="project-desc">Membuat sistem reservasi kursi berbasis web untuk membantu karyawan PT Solusi Bangun Indonesia Tbk memesan kursi. Data pemesanan disajikan melalui dashboard Power BI untuk memantau aktivitas booking.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Web App</span>
+                        <span class="project-tag">Seat Booking</span>
+                        <span class="project-tag">Power BI</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/Mhadi709/Reservasi_Ruang-kerja" target="_blank" rel="noopener noreferrer" title="Source Code (private repository)" aria-label="Open the private seat booking repository"><i class="fas fa-code"></i></a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1801,7 +1816,7 @@
     <!-- Development Skills -->
     <section class="section" id="skills">
         <div class="section-label animate-on-scroll">05 // EXPERTISE</div>
-        <h2 class="section-title animate-on-scroll">Development Skills</h2>
+        <h2 class="section-title animate-on-scroll">Technical Expertise</h2>
         <div class="skills-grid">
             <div class="skill-card animate-on-scroll" data-skill="flutter">
                 <div class="skill-icon"><img src="assets/Flutter_Logo.jpg" alt="Flutter"></div>
@@ -1828,6 +1843,18 @@
                     style="font-weight:900;font-size:1.2rem;color:#F7DF1E;background:#222;border-radius:6px;width:36px;height:36px;">
                     JS</div>
                 <span>JavaScript</span>
+            </div>
+            <div class="skill-card animate-on-scroll" data-skill="powerbi">
+                <div class="skill-icon"><img src="assets/Power_BI_Logo.svg" alt="Power BI logo"></div>
+                <span>Power BI</span>
+            </div>
+            <div class="skill-card animate-on-scroll" data-skill="odoo">
+                <div class="skill-icon"><img src="assets/Odoo_Logo.svg" alt="Odoo logo"></div>
+                <span>Odoo ERP</span>
+            </div>
+            <div class="skill-card animate-on-scroll" data-skill="fabric">
+                <div class="skill-icon"><img src="assets/Microsoft_Logo.svg" alt="Microsoft logo"></div>
+                <span>Microsoft Fabric</span>
             </div>
         </div>
     </section>
@@ -2095,6 +2122,34 @@
                 projects: [
                     { name: 'WebGIS Batam & Pontianak Interactive Map', desc: 'Menggunakan JavaScript murni dan library Leaflet.js untuk memanipulasi DOM dan memuat data spasial koordinat geografis secara dinamis pada peta interaktif.' },
                     { name: 'API Integration Logic (api-go)', desc: 'Menyusun logika JavaScript sisi klien (client-side) untuk melakukan fetch data dari backend API Go secara asinkron (Async/Await) dan menyajikannya ke dalam antarmuka web.' }
+                ]
+            },
+            powerbi: {
+                icon: '<img src="assets/Power_BI_Logo.svg" alt="Power BI" style="width:100%;height:100%;object-fit:contain;">',
+                title: 'Power BI',
+                subtitle: 'Business Intelligence & Booking Monitoring',
+                projects: [
+                    { name: 'Seat Booking Dashboard — PT Solusi Bangun Indonesia Tbk', desc: 'Menggunakan Power BI untuk menyajikan data pemesanan dari sistem booking kursi berbasis web ke dalam dashboard pemantauan, sehingga aktivitas reservasi lebih mudah ditinjau.' }
+                ]
+            },
+            odoo: {
+                icon: '<img src="assets/Odoo_Logo.svg" alt="Odoo" style="width:100%;height:100%;object-fit:contain;">',
+                title: 'Odoo ERP',
+                subtitle: 'Enterprise Resource Planning — Academic Coursework',
+                projects: [
+                    { name: 'Pembelajaran ERP di Perkuliahan', desc: 'Mempelajari konsep ERP dan penggunaan Odoo dalam kegiatan perkuliahan, termasuk bagaimana sistem ERP mendukung proses bisnis yang terintegrasi.' }
+                ]
+            },
+            fabric: {
+                icon: '<img src="assets/Microsoft_Logo.svg" alt="Microsoft" style="width:100%;height:100%;object-fit:contain;">',
+                title: 'Microsoft Fabric',
+                subtitle: 'Data Engineering & Pipeline Lifecycle',
+                projects: [
+                    { name: '1. Sumber Data & Ingestion', desc: 'Mengidentifikasi sumber data dan memasukkan data ke workspace Fabric menggunakan pipeline atau koneksi data yang sesuai.' },
+                    { name: '2. Transformasi & Persiapan Data', desc: 'Membersihkan dan mentransformasi data menggunakan Dataflow Gen2 atau notebook agar siap dianalisis.' },
+                    { name: '3. Penyimpanan Data', desc: 'Mengorganisasi data pada OneLake, misalnya di Lakehouse atau Warehouse sesuai kebutuhan analisis.' },
+                    { name: '4. Pemodelan & Visualisasi', desc: 'Menyiapkan semantic model dan menyajikan insight melalui laporan Power BI.' },
+                    { name: '5. Orkestrasi & Monitoring', desc: 'Mengatur jadwal dan dependensi pipeline, lalu memantau status serta hasil eksekusinya.' }
                 ]
             },
             qgis: {
