@@ -78,6 +78,85 @@
             transition: width 0.05s linear;
         }
 
+        .back-to-top {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.45rem 1rem 0.45rem 0.45rem;
+            border: 1px solid rgba(37, 99, 235, 0.16);
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            font: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(12px) scale(0.96);
+            transition: opacity var(--transition), transform var(--transition), visibility var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .back-to-top.is-visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        .back-to-top:hover {
+            border-color: rgba(37, 99, 235, 0.4);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .back-to-top:focus-visible {
+            outline: 3px solid rgba(14, 165, 233, 0.45);
+            outline-offset: 3px;
+        }
+
+        .back-to-top__icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--gradient-blue);
+            color: white;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 480px) {
+            .back-to-top {
+                right: 16px;
+                bottom: 18px;
+                padding: 0.45rem;
+            }
+
+            .back-to-top__label {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .back-to-top {
+                transition: none;
+            }
+        }
+
         /* ========================================
            NAVIGATION
         ======================================== */
@@ -941,8 +1020,31 @@
         ======================================== */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(7, minmax(0, 1fr));
             gap: 1.2rem;
+        }
+
+        .expertise-groups {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .expertise-group-title {
+            margin: 0 0 1.2rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .expertise-group--qa .skills-grid,
+        .expertise-group--tools .skills-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .expertise-group--data .skills-grid {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
         }
 
         .skill-card {
@@ -978,65 +1080,18 @@
             object-fit: contain;
         }
 
+        .skill-icon--wide {
+            width: 100%;
+            max-width: 120px;
+        }
+
+        .skill-icon--wide img {
+            width: 100%;
+            height: auto;
+            max-height: 48px;
+        }
+
         .skill-card span {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        /* ========================================
-           SOFTWARE & ANALYTICS SECTION
-        ======================================== */
-        .software-section {
-            padding: 80px 2rem;
-            background: white;
-        }
-
-        .software-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .software-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 1.2rem;
-        }
-
-        .software-card {
-            background: white;
-            border: 1.5px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 1.8rem 1rem;
-            text-align: center;
-            transition: all var(--transition);
-            cursor: pointer;
-        }
-
-        .software-card:hover {
-            border-color: var(--primary-light);
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .software-icon {
-            width: 48px;
-            height: 48px;
-            margin: 0 auto 0.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            color: var(--primary);
-        }
-
-        .software-icon img {
-            width: 40px;
-            height: 40px;
-            object-fit: contain;
-        }
-
-        .software-card span {
             font-size: 0.85rem;
             font-weight: 600;
             color: var(--text-primary);
@@ -1461,11 +1516,7 @@
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .skills-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            .software-grid {
+            .expertise-group .skills-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
 
@@ -1525,11 +1576,7 @@
                 grid-template-columns: 1fr;
             }
 
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .software-grid {
+            .expertise-group .skills-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
 
@@ -1565,13 +1612,6 @@
                 height: 180px;
             }
 
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .software-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
         }
 
         /* ========================================
@@ -1594,6 +1634,10 @@
 
     <!-- Scroll Progress Bar -->
     <div id="scroll-progress"></div>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+        <span class="back-to-top__icon" aria-hidden="true"><i class="fas fa-arrow-up"></i></span>
+        <span class="back-to-top__label">Back to top</span>
+    </button>
 
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
@@ -1607,8 +1651,7 @@
                 <a href="#projects" class="dropdown-trigger">Projects <i class="fas fa-chevron-down"></i></a>
                 <div class="dropdown-menu">
                     <a href="#projects">All Projects</a>
-                    <a href="#skills">Development Skills</a>
-                    <a href="#software">Software & Analytics</a>
+                    <a href="#skills">Technical Expertise</a>
                 </div>
             </li>
             <li><a href="#" id="downloadCV">Download CV</a></li>
@@ -1730,15 +1773,15 @@
                 <button class="filter-btn active" data-filter="all">All Projects</button>
                 <button class="filter-btn" data-filter="backend">Backend & Web API</button>
                 <button class="filter-btn" data-filter="gis">Geographic Information System</button>
-                <button class="filter-btn" data-filter="data">Data Visualization</button>
                 <button class="filter-btn" data-filter="web">Business Applications</button>
                 <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+                <button class="filter-btn" data-filter="testing">QA &amp; Test Automation</button>
             </div>
             <div class="projects-grid">
                 <!-- Project 1 -->
                 <div class="project-card animate-on-scroll" data-category="backend">
                     <div class="project-category">API SERVICE</div>
-                    <h3>api-go</h3>
+                    <h3>Pengembangan Layanan Backend &amp; RESTful API Emerald &amp; Cream</h3>
                     <p class="project-desc">Membangun sistem backend API yang tangguh, efisien, dan performan menggunakan bahasa pemrograman Golang. Berfokus pada implementasi arsitektur RESTful API yang bersih, manajemen routing, penanganan request, serta pengolahan database untuk mendukung integrasi layanan aplikasi modern.</p>
                     <div class="project-tags">
                         <span class="project-tag">Golang</span>
@@ -1750,34 +1793,35 @@
                         <a href="https://github.com/Mhadi709/api-go.git" target="_blank" title="Source Code" aria-label="View source code"><i class="fas fa-code"></i></a>
                     </div>
                 </div>
+                <!-- Cypress Testing Project -->
+                <div class="project-card animate-on-scroll" data-category="testing">
+                    <div class="project-category">QUALITY ASSURANCE / END-TO-END TESTING</div>
+                    <h3>Cypress E2E Testing — CURA Healthcare Demo</h3>
+                    <p class="project-desc">Menyusun pengujian UI end-to-end menggunakan Cypress untuk memeriksa login berhasil dan gagal, serta alur pembuatan appointment dengan data valid maupun tanggal yang belum diisi. Pengujian menggunakan assertion untuk memastikan hasil interaksi sesuai dengan perilaku aplikasi demo.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Cypress</span>
+                        <span class="project-tag">E2E Testing</span>
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">Test Automation</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com/Mhadi709/pengujian_Cypress-" target="_blank" rel="noopener noreferrer" title="Source Code" aria-label="View Cypress test repository"><i class="fas fa-code"></i></a>
+                    </div>
+                </div>
                 <!-- Project 2 -->
                 <div class="project-card animate-on-scroll" data-category="gis">
                     <div class="project-category">GEOGRAPHIC INFORMATION SYSTEM (WEBGIS)</div>
-                    <h3>WebGIS Batam (UTS Project)</h3>
-                    <p class="project-desc">Mengembangkan aplikasi WebGIS interaktif berbasis spasial untuk visualisasi data pemetaan digital wilayah Batam. Mengintegrasikan data koordinat geografis dengan antarmuka web, memungkinkan pengguna melakukan analisis spasial, serta kustomisasi simbologi dan layering peta secara real-time.</p>
+                    <h3>WebGIS Finansial Batam</h3>
+                    <p class="project-desc">Mengembangkan WebGIS interaktif untuk memvisualisasikan persebaran bank, ATM, dan money changer di Kota Batam. Peta memanfaatkan data spasial GeoJSON dan Leaflet.js untuk menampilkan lokasi serta informasi fasilitas keuangan.</p>
                     <div class="project-tags">
                         <span class="project-tag">JavaScript</span>
                         <span class="project-tag">Leaflet.js</span>
                         <span class="project-tag">WebGIS</span>
-                        <span class="project-tag">Spatial Data</span>
+                        <span class="project-tag">GeoJSON</span>
                     </div>
                     <div class="project-actions">
-                        <a href="https://github.com/Mhadi709/WebGIS_Batam_UTS.git" target="_blank" title="Source Code" aria-label="View source code"><i class="fas fa-code"></i></a>
-                    </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="project-card animate-on-scroll" data-category="data">
-                    <div class="project-category">DATA VISUALIZATION / DATA ENGINEERING</div>
-                    <h3>Dashboard Cinema / CinemaBergerak</h3>
-                    <p class="project-desc">Merancang dan membangun aplikasi dashboard analitik interaktif untuk menyajikan visualisasi data perfilman. Berfokus pada pengolahan data mentah, pemodelan informasi terstruktur, dan penyajian metrik grafis yang memudahkan pengguna dalam membaca tren data secara intuitif.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">Streamlit</span>
-                        <span class="project-tag">Data Analytics</span>
-                        <span class="project-tag">Frontend</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/Mhadi709/Dasbord_Cineam.git" target="_blank" title="Source Code" aria-label="View source code"><i class="fas fa-code"></i></a>
+                        <a href="https://webgisfinansialbatam.vercel.app/" target="_blank" rel="noopener noreferrer" title="Live WebGIS" aria-label="Open live WebGIS"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                        <a href="https://github.com/Mhadi709/WebGIS_Finansial_Batam" target="_blank" rel="noopener noreferrer" title="Source Code" aria-label="View source code"><i class="fas fa-code"></i></a>
                     </div>
                 </div>
                 <!-- Project 4 -->
@@ -1813,77 +1857,103 @@
         </div>
     </section>
 
-    <!-- Development Skills -->
+    <!-- Technical Expertise -->
     <section class="section" id="skills">
         <div class="section-label animate-on-scroll">05 // EXPERTISE</div>
         <h2 class="section-title animate-on-scroll">Technical Expertise</h2>
-        <div class="skills-grid">
-            <div class="skill-card animate-on-scroll" data-skill="flutter">
-                <div class="skill-icon"><img src="assets/Flutter_Logo.jpg" alt="Flutter"></div>
-                <span>Flutter</span>
-            </div>
-            <div class="skill-card animate-on-scroll" data-skill="reactnative">
-                <div class="skill-icon"><img src="assets/React_Native_Logo.png" alt="React Native"></div>
-                <span>React Native</span>
-            </div>
-            <div class="skill-card animate-on-scroll" data-skill="postgresql">
-                <div class="skill-icon"><img src="assets/PostgreSQL_Logo.png" alt="PostgreSQL"></div>
-                <span>PostgreSQL</span>
-            </div>
-            <div class="skill-card animate-on-scroll" data-skill="html">
-                <div class="skill-icon" style="font-weight:900;font-size:1.2rem;color:#E34F26;">HTML</div>
-                <span>HTML</span>
-            </div>
-            <div class="skill-card animate-on-scroll" data-skill="css">
-                <div class="skill-icon" style="font-weight:900;font-size:1.2rem;color:#1572B6;">CSS</div>
-                <span>CSS</span>
-            </div>
-            <div class="skill-card animate-on-scroll" data-skill="javascript">
-                <div class="skill-icon"
-                    style="font-weight:900;font-size:1.2rem;color:#F7DF1E;background:#222;border-radius:6px;width:36px;height:36px;">
-                    JS</div>
-                <span>JavaScript</span>
-            </div>
-            <div class="skill-card animate-on-scroll" data-skill="powerbi">
-                <div class="skill-icon"><img src="assets/Power_BI_Logo.svg" alt="Power BI logo"></div>
-                <span>Power BI</span>
-            </div>
-            <div class="skill-card animate-on-scroll" data-skill="odoo">
-                <div class="skill-icon"><img src="assets/Odoo_Logo.svg" alt="Odoo logo"></div>
-                <span>Odoo ERP</span>
-            </div>
-            <div class="skill-card animate-on-scroll" data-skill="fabric">
-                <div class="skill-icon"><img src="assets/Microsoft_Logo.svg" alt="Microsoft logo"></div>
-                <span>Microsoft Fabric</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Software & Analytics -->
-    <section class="software-section" id="software">
-        <div class="software-inner">
-            <div class="section-label animate-on-scroll">06 // TOOLS</div>
-            <h2 class="section-title animate-on-scroll">Software & Analytics</h2>
-            <div class="software-grid">
-                <div class="software-card animate-on-scroll" data-software="qgis">
-                    <div class="software-icon"><img src="assets/LOGO_QGIS.webp" alt="QGIS"></div>
-                    <span>QGIS</span>
+        <div class="expertise-groups">
+            <div class="expertise-group expertise-group--core">
+                <h3 class="expertise-group-title animate-on-scroll">Languages &amp; Frameworks</h3>
+                <div class="skills-grid">
+                    <div class="skill-card animate-on-scroll" data-skill="flutter">
+                        <div class="skill-icon"><img src="assets/Flutter_Logo.jpg" alt="Flutter"></div>
+                        <span>Flutter</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="reactnative">
+                        <div class="skill-icon"><img src="assets/React_Native_Logo.png" alt="React Native"></div>
+                        <span>React Native</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="golang">
+                        <div class="skill-icon"><img src="assets/Go_Logo.svg" alt="Go"></div>
+                        <span>Golang</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="html">
+                        <div class="skill-icon" style="font-weight:900;font-size:1.2rem;color:#E34F26;">HTML</div>
+                        <span>HTML</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="css">
+                        <div class="skill-icon" style="font-weight:900;font-size:1.2rem;color:#1572B6;">CSS</div>
+                        <span>CSS</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="javascript">
+                        <div class="skill-icon"
+                            style="font-weight:900;font-size:1.2rem;color:#F7DF1E;background:#222;border-radius:6px;width:36px;height:36px;">
+                            JS</div>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="postgresql">
+                        <div class="skill-icon"><img src="assets/PostgreSQL_Logo.png" alt="PostgreSQL"></div>
+                        <span>PostgreSQL</span>
+                    </div>
                 </div>
-                <div class="software-card animate-on-scroll" data-software="bizagi">
-                    <div class="software-icon"><img src="assets/BIZAGI LOGO.jpeg" alt="Bizagi Modeler"></div>
-                    <span>Bizagi Modeler</span>
+            </div>
+            <div class="expertise-group expertise-group--qa">
+                <h3 class="expertise-group-title animate-on-scroll">QA &amp; API Testing</h3>
+                <div class="skills-grid">
+                    <div class="skill-card animate-on-scroll" data-skill="cypress">
+                        <div class="skill-icon"><img src="assets/Cypress_Logo.svg" alt="Cypress"></div>
+                        <span>Cypress</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="postman">
+                        <div class="skill-icon"><img src="assets/Postman_Logo.svg" alt="Postman"></div>
+                        <span>Postman</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="katalon">
+                        <div class="skill-icon"><img src="assets/Katalon_Studio_Logo.svg" alt="Katalon Studio"></div>
+                        <span>Katalon Studio</span>
+                    </div>
                 </div>
-                <div class="software-card animate-on-scroll" data-software="msproject">
-                    <div class="software-icon"><img src="assets/Microsoft_Project_LOGO.png" alt="Microsoft Project"></div>
-                    <span>Microsoft Project</span>
+            </div>
+            <div class="expertise-group expertise-group--data">
+                <h3 class="expertise-group-title animate-on-scroll">Data, BI &amp; ERP</h3>
+                <div class="skills-grid">
+                    <div class="skill-card animate-on-scroll" data-skill="powerbi">
+                        <div class="skill-icon"><img src="assets/Power_BI_Logo.svg" alt="Power BI"></div>
+                        <span>Power BI</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="fabric">
+                        <div class="skill-icon skill-icon--wide"><img src="assets/Microsoft_Fabric_Logo.png" alt="Microsoft Fabric"></div>
+                        <span>Microsoft Fabric</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="odoo">
+                        <div class="skill-icon"><img src="assets/Odoo_Logo.svg" alt="Odoo ERP"></div>
+                        <span>Odoo ERP</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="qgis">
+                        <div class="skill-icon"><img src="assets/LOGO_QGIS.webp" alt="QGIS"></div>
+                        <span>QGIS</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="bizagi">
+                        <div class="skill-icon"><img src="assets/BIZAGI LOGO.jpeg" alt="Bizagi Modeler"></div>
+                        <span>Bizagi Modeler</span>
+                    </div>
                 </div>
-                <div class="software-card animate-on-scroll" data-software="git">
-                    <div class="software-icon"><img src="assets/Git_icon.png" alt="Git/GitHub"></div>
-                    <span>Git/GitHub</span>
-                </div>
-                <div class="software-card animate-on-scroll" data-software="vscode">
-                    <div class="software-icon"><img src="assets/visual-studio-code_Logo.webp" alt="VS Code"></div>
-                    <span>VS Code</span>
+            </div>
+            <div class="expertise-group expertise-group--tools">
+                <h3 class="expertise-group-title animate-on-scroll">Developer &amp; Project Tools</h3>
+                <div class="skills-grid">
+                    <div class="skill-card animate-on-scroll" data-skill="git">
+                        <div class="skill-icon"><img src="assets/Git_icon.png" alt="Git/GitHub"></div>
+                        <span>Git/GitHub</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="vscode">
+                        <div class="skill-icon"><img src="assets/visual-studio-code_Logo.webp" alt="VS Code"></div>
+                        <span>VS Code</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="msproject">
+                        <div class="skill-icon"><img src="assets/Microsoft_Project_LOGO.png" alt="Microsoft Project"></div>
+                        <span>Microsoft Project</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1965,11 +2035,20 @@
         // SCROLL PROGRESS BAR
         // ========================================
         const scrollProgress = document.getElementById('scroll-progress');
-        window.addEventListener('scroll', () => {
+        const backToTopButton = document.getElementById('back-to-top');
+        const updateScrollUi = () => {
             const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
             const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            const scrollPercent = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
             scrollProgress.style.width = scrollPercent + '%';
+            backToTopButton.classList.toggle('is-visible', scrollTop > 320);
+        };
+        window.addEventListener('scroll', updateScrollUi, { passive: true });
+        updateScrollUi();
+
+        backToTopButton.addEventListener('click', () => {
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
         });
 
         // ========================================
@@ -2080,7 +2159,7 @@
                 ]
             },
             reactnative: {
-                icon: '<i class="fab fa-react"></i>',
+                icon: '<img src="assets/React_Native_Logo.png" alt="React Native" style="width:100%;height:100%;object-fit:contain;">',
                 title: 'React Native',
                 subtitle: 'Cross-platform Mobile Development Framework',
                 projects: [
@@ -2141,7 +2220,7 @@
                 ]
             },
             fabric: {
-                icon: '<img src="assets/Microsoft_Logo.svg" alt="Microsoft" style="width:100%;height:100%;object-fit:contain;">',
+                icon: '<img src="assets/Microsoft_Fabric_Logo.png" alt="Microsoft Fabric" style="width:100%;height:100%;object-fit:contain;">',
                 title: 'Microsoft Fabric',
                 subtitle: 'Data Engineering & Pipeline Lifecycle',
                 projects: [
@@ -2150,6 +2229,39 @@
                     { name: '3. Penyimpanan Data', desc: 'Mengorganisasi data pada OneLake, misalnya di Lakehouse atau Warehouse sesuai kebutuhan analisis.' },
                     { name: '4. Pemodelan & Visualisasi', desc: 'Menyiapkan semantic model dan menyajikan insight melalui laporan Power BI.' },
                     { name: '5. Orkestrasi & Monitoring', desc: 'Mengatur jadwal dan dependensi pipeline, lalu memantau status serta hasil eksekusinya.' }
+                ]
+            },
+            cypress: {
+                icon: '<img src="assets/Cypress_Logo.svg" alt="Cypress" style="width:100%;height:100%;object-fit:contain;">',
+                title: 'Cypress',
+                subtitle: 'End-to-End UI Test Automation',
+                projects: [
+                    { name: 'pengujian_Cypress- — CURA Healthcare Demo', desc: 'Menguji login valid dan invalid serta alur appointment berhasil dan validasi tanggal kosong menggunakan interaksi browser dan assertion Cypress.' },
+                    { name: 'Cypress E2E Test Suites', desc: 'Menggunakan selector, aksi pengguna, assertion, dan pengujian navigasi untuk memverifikasi perilaku antarmuka secara otomatis.' }
+                ]
+            },
+            postman: {
+                icon: '<img src="assets/Postman_Logo.svg" alt="Postman" style="width:100%;height:100%;object-fit:contain;">',
+                title: 'Postman',
+                subtitle: 'REST API Request & Response Testing',
+                projects: [
+                    { name: 'API Request Validation', desc: 'Menyusun dan menjalankan request HTTP untuk memeriksa endpoint, method, header, status response, dan struktur JSON selama pengujian API.' }
+                ]
+            },
+            katalon: {
+                icon: '<img src="assets/Katalon_Studio_Logo.svg" alt="Katalon Studio" style="width:100%;height:100%;object-fit:contain;">',
+                title: 'Katalon Studio',
+                subtitle: 'Functional Test Automation',
+                projects: [
+                    { name: 'Test Case Design & Execution', desc: 'Mengorganisasi skenario pengujian fungsional dan menjalankan verifikasi UI serta API menggunakan workflow otomasi Katalon Studio.' }
+                ]
+            },
+            golang: {
+                icon: '<img src="assets/Go_Logo.svg" alt="Go" style="width:100%;height:100%;object-fit:contain;">',
+                title: 'Golang',
+                subtitle: 'Backend & RESTful API Development',
+                projects: [
+                    { name: 'api-go — Backend RESTful API', desc: 'Mengembangkan endpoint REST untuk autentikasi dan pengelolaan pengguna, artis, favorit, bookmark, podcast, serta playlist. Backend menggunakan Gorilla Mux, Firebase Authentication, Cloud Firestore, dan Redis opsional untuk cache.' }
                 ]
             },
             qgis: {
@@ -2245,14 +2357,6 @@
         document.querySelectorAll('.skill-card').forEach(card => {
             card.addEventListener('click', () => {
                 const key = card.getAttribute('data-skill');
-                openModal(key);
-            });
-        });
-
-        // Attach click events to software cards
-        document.querySelectorAll('.software-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const key = card.getAttribute('data-software');
                 openModal(key);
             });
         });
