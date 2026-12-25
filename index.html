@@ -1772,7 +1772,6 @@
             <div class="project-filters animate-on-scroll">
                 <button class="filter-btn active" data-filter="all">All Projects</button>
                 <button class="filter-btn" data-filter="backend">Backend & Web API</button>
-                <button class="filter-btn" data-filter="gis">Geographic Information System</button>
                 <button class="filter-btn" data-filter="web">Business Applications</button>
                 <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
                 <button class="filter-btn" data-filter="testing">QA &amp; Test Automation</button>
@@ -1806,22 +1805,6 @@
                     </div>
                     <div class="project-actions">
                         <a href="https://github.com/Mhadi709/pengujian_Cypress-" target="_blank" rel="noopener noreferrer" title="Source Code" aria-label="View Cypress test repository"><i class="fas fa-code"></i></a>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="project-card animate-on-scroll" data-category="gis">
-                    <div class="project-category">GEOGRAPHIC INFORMATION SYSTEM (WEBGIS)</div>
-                    <h3>WebGIS Finansial Batam</h3>
-                    <p class="project-desc">Mengembangkan WebGIS interaktif untuk memvisualisasikan persebaran bank, ATM, dan money changer di Kota Batam. Peta memanfaatkan data spasial GeoJSON dan Leaflet.js untuk menampilkan lokasi serta informasi fasilitas keuangan.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">JavaScript</span>
-                        <span class="project-tag">Leaflet.js</span>
-                        <span class="project-tag">WebGIS</span>
-                        <span class="project-tag">GeoJSON</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://webgisfinansialbatam.vercel.app/" target="_blank" rel="noopener noreferrer" title="Live WebGIS" aria-label="Open live WebGIS"><i class="fas fa-arrow-up-right-from-square"></i></a>
-                        <a href="https://github.com/Mhadi709/WebGIS_Finansial_Batam" target="_blank" rel="noopener noreferrer" title="Source Code" aria-label="View source code"><i class="fas fa-code"></i></a>
                     </div>
                 </div>
                 <!-- Project 4 -->
@@ -1876,6 +1859,14 @@
                     <div class="skill-card animate-on-scroll" data-skill="golang">
                         <div class="skill-icon"><img src="assets/Go_Logo.svg" alt="Go"></div>
                         <span>Golang</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="laravel">
+                        <div class="skill-icon" style="font-weight:900;font-size:1.25rem;color:#FF2D20;">L</div>
+                        <span>Laravel</span>
+                    </div>
+                    <div class="skill-card animate-on-scroll" data-skill="php">
+                        <div class="skill-icon" style="font-weight:900;font-size:1rem;color:#777BB4;">PHP</div>
+                        <span>PHP</span>
                     </div>
                     <div class="skill-card animate-on-scroll" data-skill="html">
                         <div class="skill-icon" style="font-weight:900;font-size:1.2rem;color:#E34F26;">HTML</div>
@@ -2025,7 +2016,7 @@
             <div class="modal-icon" id="modalIcon"></div>
             <h2 id="modalTitle"></h2>
             <p class="modal-subtitle" id="modalSubtitle"></p>
-            <h3>Projects & Experience</h3>
+            <h3 id="modalProjectsHeading">Projects & Experience</h3>
             <ul class="modal-project-list" id="modalProjects"></ul>
         </div>
     </div>
@@ -2181,8 +2172,7 @@
                 title: 'HTML5',
                 subtitle: 'Semantic Web Markup & Structure',
                 projects: [
-                    { name: 'Personal Portfolio Website', desc: 'Membangun struktur dasar website portofolio pribadi menggunakan HTML5 semantik untuk memastikan aksesibilitas yang baik, SEO yang ramah, dan performa pemuatan halaman yang optimal.' },
-                    { name: 'WebGIS Interface Foundation', desc: 'Menyusun kerangka halaman web terstruktur untuk kebutuhan container peta interaktif pada proyek WebGIS Batam dan Pontianak.' }
+                    { name: 'Personal Portfolio Website', desc: 'Membangun struktur dasar website portofolio pribadi menggunakan HTML5 semantik untuk memastikan aksesibilitas yang baik, SEO yang ramah, dan performa pemuatan halaman yang optimal.' }
                 ]
             },
             css: {
@@ -2199,7 +2189,6 @@
                 title: 'JavaScript',
                 subtitle: 'Dynamic Web Programming & DOM Manipulation',
                 projects: [
-                    { name: 'WebGIS Batam & Pontianak Interactive Map', desc: 'Menggunakan JavaScript murni dan library Leaflet.js untuk memanipulasi DOM dan memuat data spasial koordinat geografis secara dinamis pada peta interaktif.' },
                     { name: 'API Integration Logic (api-go)', desc: 'Menyusun logika JavaScript sisi klien (client-side) untuk melakukan fetch data dari backend API Go secara asinkron (Async/Await) dan menyajikannya ke dalam antarmuka web.' }
                 ]
             },
@@ -2264,12 +2253,24 @@
                     { name: 'api-go — Backend RESTful API', desc: 'Mengembangkan endpoint REST untuk autentikasi dan pengelolaan pengguna, artis, favorit, bookmark, podcast, serta playlist. Backend menggunakan Gorilla Mux, Firebase Authentication, Cloud Firestore, dan Redis opsional untuk cache.' }
                 ]
             },
+            laravel: {
+                icon: '<span style="font-weight:900;font-size:1.5rem;color:#FF2D20;">L</span>',
+                title: 'Laravel',
+                subtitle: 'PHP Web Application Framework',
+                projects: []
+            },
+            php: {
+                icon: '<span style="font-weight:900;font-size:1.1rem;color:#777BB4;">PHP</span>',
+                title: 'PHP',
+                subtitle: 'Server-side Application Development',
+                projects: []
+            },
             qgis: {
                 icon: '<i class="fas fa-globe-americas"></i>',
                 title: 'QGIS',
                 subtitle: 'Geographic Information System Analysis',
                 projects: [
-                    { name: 'Spatial Analysis of Financial Facilities in Batam', desc: 'Melakukan analisis spasial untuk memetakan tingkat kepadatan fasilitas perbankan, ATM, dan bureau de change di wilayah Kota Batam. Menggunakan metode gradasi warna pada poligon administrasi untuk mengidentifikasi konsentrasi fasilitas keuangan secara makro guna mendukung visualisasi WebGIS.' },
+                    { name: 'Spatial Analysis of Financial Facilities in Batam', desc: 'Melakukan analisis spasial untuk memetakan tingkat kepadatan fasilitas perbankan, ATM, dan bureau de change di wilayah Kota Batam. Menggunakan metode gradasi warna pada poligon administrasi untuk mengidentifikasi konsentrasi fasilitas keuangan secara makro dan mendukung visualisasi peta tematik.' },
                     { name: 'Landslide Vulnerability Mapping of Bandung City', desc: 'Membuat peta analisis kerawanan bencana menggunakan metode overlay multikriteria berbasis tiga parameter utama: curah hujan, kemiringan lereng, dan kondisi geologi wilayah. Menghasilkan zonasi tingkat kerentanan dari sangat rendah hingga sangat tinggi untuk mendukung mitigasi bencana daerah.' },
                     { name: 'Healthcare Facility Accessibility Analysis in Menteng', desc: 'Melakukan analisis spasial berbasis buffer radius 950 meter untuk memetakan jangkauan fasilitas kesehatan terhadap infrastruktur bangunan di Kecamatan Menteng. Mengidentifikasi wilayah bangunan yang terjangkau maupun tidak terjangkau guna mengevaluasi pemerataan akses layanan kesehatan publik.' }
                 ]
@@ -2320,6 +2321,7 @@
         const modalIcon = document.getElementById('modalIcon');
         const modalTitle = document.getElementById('modalTitle');
         const modalSubtitle = document.getElementById('modalSubtitle');
+        const modalProjectsHeading = document.getElementById('modalProjectsHeading');
         const modalProjects = document.getElementById('modalProjects');
 
         function openModal(key) {
@@ -2335,6 +2337,7 @@
                 projectsHTML += `<li><strong>${p.name}</strong><p>${p.desc}</p></li>`;
             });
             modalProjects.innerHTML = projectsHTML;
+            modalProjectsHeading.hidden = data.projects.length === 0;
 
             modalOverlay.classList.add('active');
             document.body.style.overflow = 'hidden';
